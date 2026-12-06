@@ -67,10 +67,10 @@ jobs:
             
             # Update version and SHA256 values in formula
             sed -i "s/version \".*\"/version \"$LATEST_VERSION\"/" Formula/last9-mcp.rb
-            sed -i "s/sha256 \".*\"/sha256 \"$DARWIN_ARM64_SHA\"/" Formula/last9-mcp.rb
-            sed -i "0,/sha256 \".*\"/! {0,/sha256 \".*\"/ s/sha256 \".*\"/sha256 \"$DARWIN_AMD64_SHA\"/}" Formula/last9-mcp.rb
-            sed -i "0,/sha256 \".*\"/! {0,/sha256 \".*\"/ s/sha256 \".*\"/sha256 \"$LINUX_AMD64_SHA\"/}" Formula/last9-mcp.rb
-            sed -i "0,/sha256 \".*\"/! {0,/sha256 \".*\"/ s/sha256 \".*\"/sha256 \"$LINUX_ARM64_SHA\"/}" Formula/last9-mcp.rb
+            sed -i "/last9-mcp-server_Darwin_arm64.tar.gz/{n;s/sha256 \".*\"/sha256 \"$DARWIN_ARM64_SHA\"/;}" Formula/last9-mcp.rb
+            sed -i "/last9-mcp-server_Darwin_x86_64.tar.gz/{n;s/sha256 \".*\"/sha256 \"$DARWIN_AMD64_SHA\"/;}" Formula/last9-mcp.rb
+            sed -i "/last9-mcp-server_Linux_x86_64.tar.gz/{n;s/sha256 \".*\"/sha256 \"$LINUX_AMD64_SHA\"/;}" Formula/last9-mcp.rb
+            sed -i "/last9-mcp-server_Linux_arm64.tar.gz/{n;s/sha256 \".*\"/sha256 \"$LINUX_ARM64_SHA\"/;}" Formula/last9-mcp.rb
           else
             echo "update_needed=false" >> $GITHUB_OUTPUT
           fi

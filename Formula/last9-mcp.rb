@@ -17,13 +17,13 @@ class Last9Mcp < Formula
     sha256 "550cb9103d3dab5cf8edb2801e8700974d30e962be33cb6f681b88f68d513682"
   elsif OS.mac? && Hardware::CPU.intel?
     url "https://github.com/last9/last9-mcp-server/releases/download/v#{version}/last9-mcp-server_Darwin_x86_64.tar.gz"
-    sha256 "28b1a6269b4f330560feffeeb5a0dad0c5d4fc48340c3aefaa162ae30aef1cb2"
+    sha256 "a9e104bcdd76721619bc17f4da67c97a2a1c502772d84cfb47c12190922ea910"
   elsif OS.linux? && Hardware::CPU.intel?
     url "https://github.com/last9/last9-mcp-server/releases/download/v#{version}/last9-mcp-server_Linux_x86_64.tar.gz"
-    sha256 "550cb9103d3dab5cf8edb2801e8700974d30e962be33cb6f681b88f68d513682"
+    sha256 "dbe5e2ce4557816681da2cbe8b44169fbba9b83c8632044f1d4fcb7af047ff98"
   elsif OS.linux? && Hardware::CPU.arm?
     url "https://github.com/last9/last9-mcp-server/releases/download/v#{version}/last9-mcp-server_Linux_arm64.tar.gz"
-    sha256 "550cb9103d3dab5cf8edb2801e8700974d30e962be33cb6f681b88f68d513682"
+    sha256 "28b1a6269b4f330560feffeeb5a0dad0c5d4fc48340c3aefaa162ae30aef1cb2"
   end
 
   # Optional but recommended dependencies
@@ -65,4 +65,4 @@ class Last9Mcp < Formula
     output = shell_output("#{bin}/last9-mcp status 2>&1", 1)
     assert_match(/api key|authentication/i, output)
   end
-end 
+end
