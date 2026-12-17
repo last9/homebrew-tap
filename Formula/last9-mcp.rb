@@ -1,7 +1,7 @@
 class Last9Mcp < Formula
   desc "Last9 MCP Server CLI tool for monitoring and observability"
   homepage "https://last9.io"
-  version "0.26.0"
+  version "0.26.1"
   license "Apache-2.0"
   head "https://github.com/last9/last9-mcp-server.git", branch: "main"
 
@@ -14,16 +14,16 @@ class Last9Mcp < Formula
   # Binary downloads for different architectures
   if OS.mac? && Hardware::CPU.arm?
     url "https://github.com/last9/last9-mcp-server/releases/download/v#{version}/last9-mcp-server_Darwin_arm64.tar.gz"
-    sha256 "d230af9505ea5895b2f6be84b03cf20385355601bdc60588303f228cf9f558e5"
+    sha256 "43dd4ea5dfd293b799212898d10f43708c4d3fddd7b1691c894bb8495ac02383"
   elsif OS.mac? && Hardware::CPU.intel?
     url "https://github.com/last9/last9-mcp-server/releases/download/v#{version}/last9-mcp-server_Darwin_x86_64.tar.gz"
-    sha256 "8f86be6b8edb68cbecd24afe4bda532aef66960fd52bdeefbbac87652d36718d"
+    sha256 "b66112235b9f13b6e520ed7b4ee33377b6cda2e9eb013e2c7f180a3e4499e895"
   elsif OS.linux? && Hardware::CPU.intel?
     url "https://github.com/last9/last9-mcp-server/releases/download/v#{version}/last9-mcp-server_Linux_x86_64.tar.gz"
-    sha256 "af875a317c2f92e51245328cf245ced28bea6d777b445f630255a51071792fb4"
+    sha256 "8bc368889ad37d33d4a31d9e43ee8f8d8b2c60eb87ff2fba6e53e7f7bbef9bfd"
   elsif OS.linux? && Hardware::CPU.arm?
     url "https://github.com/last9/last9-mcp-server/releases/download/v#{version}/last9-mcp-server_Linux_arm64.tar.gz"
-    sha256 "c30f50ab4b284260adb5e541ddf4b9a9e121091fd8f3c5936522ddf672a1f162"
+    sha256 "42c7406a08109d8cac8f86a912f3084121e29850675a94d504731a7801c1a5d9"
   end
 
   # Optional but recommended dependencies
